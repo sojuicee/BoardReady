@@ -1,6 +1,10 @@
-# BoardReady Reviewer V1.4.6
+# BoardReady Reviewer V1.4.7
 
-Mobile layout and navigation hotfix, based on V1.4.6. This is a deployable static project, not a deployed website or native app.
+Deployment stability release, based on the complete V1.4.6 project. This is a deployable static project, not a deployed website or native app.
+
+## Updating an existing project
+
+Use the full release ZIP, not a partial folder replacement. Read `UPDATE_EXISTING.md` and run `node tests/check-release.cjs` before committing. The check is read-only and fails for missing or changed required assets. The cache integrity hashes in `sw.js` must match the exact deployed bytes.
 
 ## Start here
 
@@ -18,7 +22,7 @@ Mobile layout and navigation hotfix, based on V1.4.6. This is a deployable stati
 - `js/boot.js`: starts the app after the storage read finishes or times out.
 - `js/pwa.js`: installation help, offline readiness and update status.
 - `data/content.js`: the original embedded JSON arrays wrapped in a JavaScript data assignment; 1,096 questions, 635 topics, 37 online sets. Not a separate file students need to manage.
-- `sw.js`: versioned, scope-aware cache of built-in assets.
+- `sw.js`: versioned, scope-aware cache with integrity-checked fetches.
 - `manifest.webmanifest`, `assets/icons/`: app installation metadata and icons.
 - `tests/sw.test.cjs`: simulated service-worker regression tests (`node tests/sw.test.cjs`). No package installation needed.
 

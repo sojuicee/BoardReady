@@ -1,12 +1,8 @@
-# Deployment guide — BoardReady V1.4.6
+# Deployment guide — BoardReady V1.4.7
 
-## Updating an existing V1.4.5 deployment
+## Existing deployment
 
-1. Save a progress backup from Settings on each test device before upgrading.
-2. Extract the hotfix ZIP and copy its files into the existing BoardReady Git repository, preserving the folder structure and `.git` directory. Do not create a new repository or change the Pages URL. The full project ZIP is also available if needed.
-3. In VS Code, check `git status`, then run `git add .`, `git commit -m "Fix mobile exam layout in V1.4.6"`, and `git push`. Wait for Pages deployment to succeed.
-4. Open the same website online. Save or finish any exam, close all open BoardReady browser tabs and installed app windows, then reopen online. If the old version remains, allow the update to finish and close/reopen again. Confirm V1.4.6 in the footer and offline readiness before going offline. Do not clear site data as an update step.
-5. Test both immediate feedback and exam-style feedback on a phone: choose an answer near the bottom, move between questions, submit, scroll to the results controls and tap Back to progress. The bottom navigation is intentionally hidden during active exams and returns on results/other screens. Confirm saved progress and preferences survive the update.
+Follow `UPDATE_EXISTING.md` to overlay the complete archive, validate dependencies, and publish to the same repository. Do not replace individual folders or delete `.git`.
 
 ## 1. Test locally on your Mac
 
@@ -49,4 +45,4 @@ Test on an actual iPhone with Safari, an iPad with Safari, and an Android phone/
 
 ## 5. Future updates
 
-Keep manifest `id`, scope and start URL stable. Update app version labels and bump `RELEASE` in `sw.js` whenever any cached file changes. Keep the precache list accurate. Deploy all assets as one release. Do not add `skipWaiting()` or forced reload while an exam may be open. Waiting updates activate once old clients close. After reopening online, the new release should show Ready for offline study. Recheck all acceptance tests. Service-worker/cache updates never intentionally clear progress storage. Use one active BoardReady window at a time. Backups remain essential.
+Keep manifest `id`, scope and start URL stable. Update app version labels, boot version check and `RELEASE` in `sw.js` whenever cached files change. Recompute every changed `ASSETS` SHA-256 integrity entry using the exact deployed file bytes, then run `node tests/check-release.cjs` and `node tests/sw.test.cjs`. A deployment with missing or mismatched required assets must not activate the new offline cache. Keep the precache list accurate. Deploy all assets as one release. Do not add `skipWaiting()` or forced reload while an exam may be open. Waiting updates activate once old clients close. After reopening online, the new release should show Ready for offline study. Recheck all acceptance tests. Service-worker/cache updates never intentionally clear progress storage. Use one active BoardReady window at a time. Backups remain essential.

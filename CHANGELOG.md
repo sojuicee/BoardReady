@@ -1,3 +1,19 @@
+# BoardReady V1.4.7 — Mobile heading polish and deployment stability
+
+- Removed the first-child focus outline that boxed the exam header and report eyebrow. Programmatic navigation still focuses the main landmark; keyboard controls retain visible focus.
+- Added consistent heading line-height, exam title/timer/progress spacing and separation before the question card. Applied to all themes and screen sizes.
+- Full PWA distribution includes all required JavaScript files, including `boot.js`, `pwa.js` and `storage.js`.
+- Added read-only release validation for missing files, exact asset hashes, script syntax, manifest links, version alignment and embedded content counts.
+- Service worker uses integrity-checked requests to reject missing or mismatched release assets during installation. A failed install removes its incomplete new cache, leaving the prior active cache alone. A cache miss can be repaired online only with matching release bytes.
+- Startup checks and retry message for missing dependencies; online-only warning if PWA initialization fails after reviewer startup.
+- Offline status checks compare the active worker release and app release. No forced reload or intentional progress deletion.
+- Mobile results spacing and navigation fixes retained, plus minor wrapping polish.
+- No changes to question bank, study notes, online sets, appearance presets, progress storage adapter, manifest identity or app icons.
+- Standalone backup has updated version labels; hosted-only startup and service-worker features are not included there.
+- Browser simulation and read-only preflight passed. Real browser service-worker installation and physical-device testing remain outstanding.
+
+---
+
 # V1.4.6 changelog
 
 - Mobile bottom navigation moved outside sticky header; remains hidden during active exams to avoid accidental exits, returns on results and other pages.

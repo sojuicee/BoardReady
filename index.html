@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#854124" />
+    <title>BoardReady | Reviewer 2026–2027</title>
+    <meta
+      name="description"
+      content="BoardReady is an independent nursing study tool for PNLE, NCLEX-RN and mock board preparation, with practice questions, rationales and progress tracking."
+    />
+    <link rel="stylesheet" href="./css/styles.css" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png" />
+    <link rel="icon" href="./assets/icons/icon-192.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  </head>
+  <body>
+    <a class="skiplink" href="#app">Skip to content</a>
+    <header>
+      <div class="top">
+        <button class="brand" onclick="go('home')">
+          <span class="mark">✚</span
+          ><span>BoardReady<small>REVIEWER · 2026–2027</small></span>
+        </button>
+        <nav aria-label="Main navigation">
+          <button data-page="home" onclick="go('home')">Home</button
+          ><button data-page="review" onclick="go('review')">Study notes</button
+          ><button class="desktopnav" data-page="pnle" onclick="go('pnle')">
+            PNLE</button
+          ><button class="desktopnav" data-page="nclex" onclick="go('nclex')">
+            NCLEX</button
+          ><button class="desktopnav" data-page="mock" onclick="go('mock')">
+            Mock board</button
+          ><button data-page="bank" onclick="go('bank')">Questions</button
+          ><button data-page="history" onclick="go('history')">Progress</button>
+          <button
+            class="mobilenav"
+            data-page="practice"
+            onclick="go('practice')"
+          >
+            Practice</button
+          ><button data-page="settings" onclick="go('settings')">
+            Settings
+          </button>
+        </nav>
+      </div>
+    </header>
+    <main id="app" tabindex="-1">
+      <noscript
+        ><div class="notice">
+          This interactive reviewer requires JavaScript. Open BoardReady in
+          Safari or Chrome with JavaScript enabled.
+        </div></noscript
+      >
+      <p class="muted" id="loading">Opening BoardReady…</p>
+    </main>
+    <footer
+      style="
+        max-width: 1200px;
+        margin: 0 auto 28px;
+        padding: 0 18px;
+        color: var(--muted);
+        font-size: 13px;
+      "
+    >
+      Created by @joshoucreates_ · BoardReady Reviewer · 2026–2027 · V1.4.5
+    </footer>
+    <div id="toast" class="hidden" role="status"></div>
+    <dialog id="dlg" aria-label="BoardReady setup">
+      <div id="dialogbody"></div>
+    </dialog>
+
+    <script defer src="./data/content.js"></script>
+    <script defer src="./js/storage.js"></script>
+    <script defer src="./js/boot.js"></script>
+  </body>
+</html>

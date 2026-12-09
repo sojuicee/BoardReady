@@ -1,3 +1,12 @@
+# V1.4.8 — Clean source and release tooling
+
+- Retain uploaded readable source formatting and unchanged educational data.
+- Organize release documentation under `docs/`.
+- Add npm build, test, release and serve commands without dependencies.
+- Recompute cache integrity hashes and include an asset-based cache revision.
+- Add optional formatting configuration and disable workspace format-on-save.
+- Preserve existing study features and storage keys.
+
 # BoardReady V1.4.7 — Mobile heading polish and deployment stability
 
 - Removed the first-child focus outline that boxed the exam header and report eyebrow. Programmatic navigation still focuses the main landmark; keyboard controls retain visible focus.

@@ -654,7 +654,7 @@ function settings() {
 }
 function about() {
   paint(
-    `<h1>About BoardReady</h1><div class="card"><h2>Version 1.4.7</h2><p>BoardReady is an independent offline nursing review tool for PNLE, NCLEX and mock board preparation.</p><p><b>${formatCount(BASE.length)} built-in questions.</b> Existing questions and study notes are retained. The current expansion includes ${BASE.filter((q) => q.id.startsWith("V14Q")).length} new educational draft questions. The planned 1,524-question target is not yet complete.</p><p>Version 1.4.7 improves heading spacing, removes unwanted page focus outlines and strengthens offline update validation. Mobile exam navigation, footer spacing and answer-review controls from V1.4.6 are retained. Installable web app support and offline access remain available. Seven color presets, appearance settings and protected study-progress reset are retained. Smart practice, scheduled reviews, study tracking and progress backups remain available.</p><div class="notice">Practice materials are not released official board questions. Some uploaded notes and source answer keys may be dated or imperfect. New and existing content has not undergone independent nursing-educator review. Verify clinical information against authoritative sources. Questions with known concerns are flagged and excluded from smart practice.</div><h3>Suggested references</h3><p>${link("Open RN Nursing Fundamentals", "https://www.ncbi.nlm.nih.gov/books/NBK610815/")} · ${link("CDC Infection Control", "https://www.cdc.gov/infection-control/hcp/core-practices/")} · ${link("AHRQ Teach-back", "https://www.ahrq.gov/patient-safety/reports/engage/teachback.html")} · ${link("NCSBN NCLEX test plans", SOURCES.nclex)} · ${link("Philippine Nursing Act", SOURCES.law)}</p><h3>How progress works</h3><p>Smart practice selects due and missed questions, then questions from your weakest subject and unanswered questions. Review intervals are simple rules (1, 3, 7, 14 or 30 days), not clinically validated predictions. Timing continues when a timed exam is closed. Device storage and external links depend on your viewer.</p><h3>Compatibility</h3><p>Open the hosted reviewer in Safari or Chrome. After offline preparation completes, built-in materials work without internet. The standalone HTML still requires a JavaScript-capable browser. Keep a progress backup; browser storage can be cleared.</p></div>`,
+    `<h1>About BoardReady</h1><div class="card"><h2>Version 1.4.8</h2><p>BoardReady is an independent offline nursing review tool for PNLE, NCLEX and mock board preparation.</p><p><b>${formatCount(BASE.length)} built-in questions.</b> Existing questions and study notes are retained. The current expansion includes ${BASE.filter((q) => q.id.startsWith("V14Q")).length} new educational draft questions. The planned 1,524-question target is not yet complete.</p><p>Version 1.4.8 maintains the mobile layout fixes and improves release preparation and offline file verification. Mobile exam navigation, footer spacing and answer-review controls from V1.4.6 are retained. Installable web app support and offline access remain available. Seven color presets, appearance settings and protected study-progress reset are retained. Smart practice, scheduled reviews, study tracking and progress backups remain available.</p><div class="notice">Practice materials are not released official board questions. Some uploaded notes and source answer keys may be dated or imperfect. New and existing content has not undergone independent nursing-educator review. Verify clinical information against authoritative sources. Questions with known concerns are flagged and excluded from smart practice.</div><h3>Suggested references</h3><p>${link("Open RN Nursing Fundamentals", "https://www.ncbi.nlm.nih.gov/books/NBK610815/")} · ${link("CDC Infection Control", "https://www.cdc.gov/infection-control/hcp/core-practices/")} · ${link("AHRQ Teach-back", "https://www.ahrq.gov/patient-safety/reports/engage/teachback.html")} · ${link("NCSBN NCLEX test plans", SOURCES.nclex)} · ${link("Philippine Nursing Act", SOURCES.law)}</p><h3>How progress works</h3><p>Smart practice selects due and missed questions, then questions from your weakest subject and unanswered questions. Review intervals are simple rules (1, 3, 7, 14 or 30 days), not clinically validated predictions. Timing continues when a timed exam is closed. Device storage and external links depend on your viewer.</p><h3>Compatibility</h3><p>Open the hosted reviewer in Safari or Chrome. After offline preparation completes, built-in materials work without internet. The standalone HTML still requires a JavaScript-capable browser. Keep a progress backup; browser storage can be cleared.</p></div>`,
   );
 }
 function resetProgressDialog() {
@@ -1546,10 +1546,10 @@ function downloadJSON(name, payload) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 function exportBank() {
-  downloadJSON("BoardReady_V1.4.7_QuestionBank.json", BANK);
+  downloadJSON("BoardReady_V1.4.8_QuestionBank.json", BANK);
 }
 function exportProgress() {
-  downloadJSON("BoardReady_V1.4.7_Progress.json", state);
+  downloadJSON("BoardReady_V1.4.8_Progress.json", state);
 }
 function importDialog() {
   $("#dialogbody").innerHTML =
@@ -1668,4 +1668,4 @@ document.addEventListener("visibilitychange", () => {
 });
 go("home");
 
-window.BRAppRelease = "1.4.7";
+window.BRAppRelease = "1.4.8";

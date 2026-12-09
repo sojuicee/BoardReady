@@ -22,7 +22,7 @@
       return loadScript("./js/app.js");
     })
     .then(function () {
-      if (window.BRAppRelease !== "1.4.7")
+      if (window.BRAppRelease !== "1.4.8")
         throw Error("Incomplete application startup");
       return loadScript("./js/pwa.js")
         .then(function () {

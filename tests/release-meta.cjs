@@ -11,7 +11,7 @@ function readMetadata(source) {
     },
   };
   const metadata = vm.runInNewContext(
-    source + "\n;({ release: RELEASE, assets: ASSETS })",
+    source + "\n;({ release: RELEASE, assets: ASSETS, revision: REVISION })",
     context,
     { timeout: 2000 },
   );

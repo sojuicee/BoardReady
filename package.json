@@ -1,0 +1,12 @@
+{
+  "name": "boardready",
+  "version": "1.4.8",
+  "private": true,
+  "description": "Offline-first nursing study reviewer",
+  "scripts": {
+    "build": "node scripts/build-release.cjs",
+    "test": "node tests/check-release.cjs && node tests/sw.test.cjs",
+    "release": "npm run build && npm test",
+    "serve": "python3 -m http.server 8000 --bind 127.0.0.1"
+  }
+}

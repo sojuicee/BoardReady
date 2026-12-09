@@ -25,7 +25,7 @@ const required = [
 ];
 
 try {
-  const { release, assets } = readMetadata(read("sw.js").toString());
+  const { release, assets, revision } = readMetadata(read("sw.js").toString());
   assert(fs.existsSync(path.join(root, ".nojekyll")), "Missing .nojekyll");
   for (const file of required) {
     assert(
@@ -45,6 +45,11 @@ try {
     Object.keys(assets).length,
     required.length,
     "Unexpected cache list",
+  );
+  assert.equal(
+    revision,
+    crypto.createHash("sha256").update(JSON.stringify(assets)).digest("hex").slice(0, 16),
+    "Cache revision mismatch: run npm run build",
   );
   const html = read("index.html").toString();
   const app = read("js/app.js").toString();

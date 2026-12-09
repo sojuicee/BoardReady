@@ -22,7 +22,10 @@ function readMetadata(source) {
 
 function withTestRelease(source, release) {
   const pattern = /\bconst\s+RELEASE\s*=\s*(["'])([^"']+)\1/;
-  assert(pattern.test(source), "Cannot locate RELEASE declaration for update simulation");
+  assert(
+    pattern.test(source),
+    "Cannot locate RELEASE declaration for update simulation",
+  );
   return source.replace(pattern, `const RELEASE = ${JSON.stringify(release)}`);
 }
 

@@ -1,4 +1,12 @@
-# Deployment guide — BoardReady V1.4.5
+# Deployment guide — BoardReady V1.4.6
+
+## Updating an existing V1.4.5 deployment
+
+1. Save a progress backup from Settings on each test device before upgrading.
+2. Extract the hotfix ZIP and copy its files into the existing BoardReady Git repository, preserving the folder structure and `.git` directory. Do not create a new repository or change the Pages URL. The full project ZIP is also available if needed.
+3. In VS Code, check `git status`, then run `git add .`, `git commit -m "Fix mobile exam layout in V1.4.6"`, and `git push`. Wait for Pages deployment to succeed.
+4. Open the same website online. Save or finish any exam, close all open BoardReady browser tabs and installed app windows, then reopen online. If the old version remains, allow the update to finish and close/reopen again. Confirm V1.4.6 in the footer and offline readiness before going offline. Do not clear site data as an update step.
+5. Test both immediate feedback and exam-style feedback on a phone: choose an answer near the bottom, move between questions, submit, scroll to the results controls and tap Back to progress. The bottom navigation is intentionally hidden during active exams and returns on results/other screens. Confirm saved progress and preferences survive the update.
 
 ## 1. Test locally on your Mac
 

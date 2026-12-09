@@ -1,5 +1,5 @@
 /* BoardReady offline shell. Bump RELEASE for every asset change. */
-const RELEASE = "1.4.5";
+const RELEASE = "1.4.6";
 const PREFIX = "boardready:" + new URL(self.registration.scope).pathname + ":";
 const CACHE = PREFIX + RELEASE;
 const PATHS = [

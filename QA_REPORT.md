@@ -1,20 +1,14 @@
-# QA report — BoardReady V1.4.5
+# QA report — BoardReady V1.4.6
 
-## Verified in this environment
+## Hotfix checks executed
 
-- Node syntax checks for all hosted JavaScript files and worker.
-- Exact JSON equality of all three V1.4.1 data arrays in hosted and standalone builds. 1,096 unique question IDs, 635 study topics, 37 online sets, seven presets.
-- Chromium in-memory rendering of hosted content and app code. These are not hosted-origin tests.
-- Settings card gap measured at 14px. Seven presets × light/dark/system mode; reset colors change. Screenshot inspected at 1088px.
-- Nine simulated viewports (320×568, 390×844, 600×960, 768×1024, 820×1180, 1024×768, 1088×844, 1440×900, 844×390), five screens (Settings, Home, Practice, Question bank, Notes), no horizontal document overflow in those checks.
-- Practice setup, answer selection, rationale, completion and scoring. Reset confirmation/cancellation, preserving content and theme. Backup restoration and saved examination recovery in memory, using a mocked storage snapshot.
-- Standalone in-memory startup. No uncaught page errors in the primary test.
-- Simulated service-worker tests via `node tests/sw.test.cjs`: precache asset existence, readiness messages, offline navigation/data cache hits, external URL bypass, versioned cache retention until activation, scoped cleanup and missing-cache detection.
+- Chromium in-memory rendering of the actual hosted HTML, CSS, content and app script, with a mocked storage adapter; mobile/touch context. Nine simulated viewports: 320×568, 375×667, 390×844, 430×932, 600×960, 768×1024, 844×390, 1024×768 and 1440×900.
+- In every viewport: 30-question practice with delayed feedback, answer selection near bottom without scroll jump, next and previous navigation returning to top, result page returning to top, no horizontal document overflow in exam/results, result pagination and Back to progress returning to top.
+- At widths up to 600px: bottom navigation hidden in an active exam, visible on results; result pagination and Back to progress separated by at least 12px; creator footer fully above the fixed bottom nav when scrolled to end. Main programmatic focus does not draw a full-page outline.
+- 390px: immediate feedback, confidence rating, rationale visible below sticky header, saved-session recovery in memory, dark theme/Settings, standalone HTML startup. No uncaught page errors in the regression script.
+- Node syntax checks on all JavaScript files. Service-worker logic simulation passed precache, offline readiness, offline navigation/data hits, external URL bypass, waiting cache retention and scoped cleanup, missing-cache detection. RELEASE bumped to 1.4.6.
+- Byte-for-byte content and storage adapter comparison with V1.4.5: unchanged. Runtime counts 1,096 questions, 635 topics, 37 online sets and 7 presets.
 
-## Blocked or pending
+## Not verified
 
-The controlled Chromium environment blocks navigation to localhost (`ERR_BLOCKED_BY_ADMINISTRATOR`). Real service-worker registration, CacheStorage, offline reload, update lifecycle on a real origin, localStorage/IndexedDB persistence and installation prompts were **not** verified end-to-end. Simulations are not equivalent. No Safari/WebKit or physical iPhone/iPad/Android/Readdle tests were run. The PWA bypasses Readdle, rather than claiming to repair its file viewer.
-
-The hosted storage adapter is implemented but needs real-origin testing (including fallback, reload and quota failure). Multiple simultaneously active study windows can overwrite snapshots; use one active window. The cache and saved data may be evicted; first online preparation is required. The app does not automatically sync devices. Verify backup downloads/restoration in actual mobile browsers. Review content redistribution rights and independently verify clinical materials before public release. The planned 1,524 questions remain an outstanding future content target.
-
-See DEPLOYMENT_GUIDE.md for the release acceptance checklist. This build is a development/beta candidate, not certified for public release.
+Real-origin browser navigation to localhost was blocked (ERR_BLOCKED_BY_ADMINISTRATOR). Actual PWA installation, offline reopening, service-worker activation on GitHub Pages, persistent browser storage and physical iPhone/iPad/Android rendering remain unverified. The screenshot-reported line is consistent with the original full-main focus outline; this is a source-based diagnosis, not a reproduced iPhone WebKit bug. Verify on the reporting iPhone after deployment. Preserve backups. No clinical accuracy or content permission audit was performed in this hotfix.

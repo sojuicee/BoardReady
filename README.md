@@ -1,6 +1,6 @@
-# BoardReady Reviewer V1.4.5
+# BoardReady Reviewer V1.4.6
 
-PWA migration and Settings maintenance release, based on V1.4.1. This is a deployable static project, not a deployed website or native app.
+Mobile layout and navigation hotfix, based on V1.4.6. This is a deployable static project, not a deployed website or native app.
 
 ## Start here
 
@@ -12,7 +12,7 @@ PWA migration and Settings maintenance release, based on V1.4.1. This is a deplo
 ## Structure
 
 - `index.html`: app shell and manifest links.
-- `css/styles.css`: original themes, responsive layout, settings fixes.
+- `css/styles.css`: original themes, responsive layout, settings and mobile exam fixes.
 - `js/app.js`: existing reviewer, exams, progress and smart learning logic. Kept together to reduce migration risk.
 - `js/storage.js`: localStorage plus IndexedDB snapshot mirror, with fallback and timestamp selection.
 - `js/boot.js`: starts the app after the storage read finishes or times out.

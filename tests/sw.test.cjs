@@ -94,12 +94,12 @@ async function event(e, kind, props = {}) {
     "PASS simulated service-worker precache, ready check, offline navigation/data, external bypass",
   );
   online = true;
-  const b = worker(script.replace("RELEASE='1.4.5'", "RELEASE='1.4.6-test'"));
+  const b = worker(script.replace("RELEASE='1.4.6'", "RELEASE='1.4.7-test'"));
   await event(b, "install");
   assert.equal(stores.size, 2);
   await event(b, "activate");
   assert.equal(stores.size, 1);
-  assert([...stores.keys()][0].includes("1.4.6-test"));
+  assert([...stores.keys()][0].includes("1.4.7-test"));
   console.log(
     "PASS simulated versioned install, old cache retained until activation, scoped cleanup",
   );

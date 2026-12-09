@@ -59,17 +59,16 @@
       >
       <p class="muted" id="loading">Opening BoardReady…</p>
     </main>
-    <footer
-      style="
-        max-width: 1200px;
-        margin: 0 auto 28px;
-        padding: 0 18px;
-        color: var(--muted);
-        font-size: 13px;
-      "
-    >
-      Created by @joshoucreates_ · BoardReady Reviewer · 2026–2027 · V1.4.5
+    <footer>
+      Created by @joshoucreates_ · BoardReady Reviewer · 2026–2027 · V1.4.6
     </footer>
+    <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
+      <button data-page="home" onclick="go('home')">Home</button
+      ><button data-page="review" onclick="go('review')">Study notes</button
+      ><button data-page="practice" onclick="go('practice')">Practice</button
+      ><button data-page="history" onclick="go('history')">Progress</button
+      ><button data-page="settings" onclick="go('settings')">Settings</button>
+    </nav>
     <div id="toast" class="hidden" role="status"></div>
     <dialog id="dlg" aria-label="BoardReady setup">
       <div id="dialogbody"></div>
